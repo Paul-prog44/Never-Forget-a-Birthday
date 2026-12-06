@@ -10,6 +10,10 @@ class FriendService:
         return db.query(Friend).filter(Friend.email == email, Friend.user_id == user_id).first()
 
     @staticmethod
+    def get_by_id(db: Session, id: int, user_id: int) -> Friend | None:
+        return db.query(Friend).filter(Friend.id == id, Friend.user_id == user_id).first()
+
+    @staticmethod
     def create(db: Session, friend_in: FriendCreate, user_id: int) -> Friend:
         friend_data = friend_in.model_dump()
 

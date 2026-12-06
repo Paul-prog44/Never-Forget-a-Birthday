@@ -11,6 +11,20 @@ from app.api.deps import get_current_user
 
 router = APIRouter()
 
+@router.get("/{friend_id}", response_model=FriendResponse, status_code=status.HTTP_200_OK)
+def get_friend(
+    friend_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    friend = FriendService.get_by_id(db=db, id=friend_id, user_id=current_user.id)
+    if not friend:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Ami introuvable"
+        )
+    return friend
+
 @router.post("/", response_model=FriendResponse, status_code=status.HTTP_201_CREATED)
 def create_friend(friend_in: FriendCreate, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
         existing_friend = FriendService.get_by_email(db, email=friend_in.email, user_id=current_user.id)
