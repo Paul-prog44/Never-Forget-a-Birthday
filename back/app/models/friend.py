@@ -21,7 +21,8 @@ class Friend(Base):
     last_update: Mapped[datetime] = mapped_column(DateTime, server_default=func.now(), onupdate=func.now())
     notification_active: Mapped[bool] = mapped_column(Boolean, default=True)
     auto_send_email: Mapped[bool] = mapped_column(Boolean, default=False)
-
+    photo_path: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    
     # Relations
     user: Mapped["User"] = relationship(back_populates="friends")
     emails: Mapped[List["Email"]] = relationship(back_populates="friend", cascade="all, delete-orphan")

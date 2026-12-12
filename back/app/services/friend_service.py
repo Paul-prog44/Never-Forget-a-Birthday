@@ -1,7 +1,7 @@
 from sqlalchemy.orm import Session
 from app.models.friend import Friend
 from app.schemas.friend import FriendCreate
-from typing import List
+from typing import List, Optional
 
 class FriendService:
 
@@ -57,3 +57,11 @@ class FriendService:
         db.refresh(db_friend)
 
         return db.query(Friend).filter(Friend.id == friend_id).first()
+
+    @staticmethod
+    def update_photo(db: Session, friend: Friend, photo_path: Optional[str]) -> Friend:
+        friend.photo_path = photo_path
+        db.add(friend)
+        db.commit()
+        db.refresh(friend)
+        return friend

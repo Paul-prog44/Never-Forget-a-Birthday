@@ -23,3 +23,4 @@ class FriendResponse(BaseModel):
     created_at: datetime
     notification_active: Optional[bool] = False
     auto_send_email: Optional[bool] = False
+    photo_path: Optional[str] = None
